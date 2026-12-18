@@ -17,7 +17,7 @@ Nederlandse geodata: CBS Wijk- en Buurtkaart 2024 en BAG-panden (gemeente Utrech
 
 Databricks Free Edition beperkt uitgaand internetverkeer tot een niet-gepubliceerde lijst
 'trusted domains'. Daarom: lokaal downloaden, omzetten naar Parquet (geometrie als WKB, RD New
-EPSG:28992), uploaden naar een Unity Catalog-volume. Het manifest (`_manifest.jsonl`) legt per
+EPSG:28992), uploaden naar een Unity Catalog-volume. Het manifest (`manifest.jsonl`) legt per
 bestand bron-URL, downloadmoment en SHA-256 vast.
 
 ## Draaien
@@ -35,8 +35,8 @@ Resultaat in `data/upload/`:
 
 ```
 data/upload/
-├── cbs_wijkenbuurten_2024/{gemeenten,wijken,buurten}.parquet + _manifest.jsonl
-└── bag_pand_utrecht/pand.parquet + _manifest.jsonl
+├── cbs_wijkenbuurten_2024/{gemeenten,wijken,buurten}.parquet + manifest.jsonl
+└── bag_pand_utrecht/pand.parquet + manifest.jsonl
 ```
 
 ### 2. Databricks

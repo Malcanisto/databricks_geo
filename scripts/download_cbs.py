@@ -61,7 +61,7 @@ def main() -> None:
             }
         )
 
-    write_manifest(entries, out_dir / "_manifest.jsonl")
+    write_manifest(entries, out_dir / "manifest.jsonl")
 
 
 if __name__ == "__main__":

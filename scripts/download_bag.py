@@ -139,7 +139,7 @@ def main() -> None:
                 "gedownload_op": started_at,
             }
         ],
-        out_dir / "_manifest.jsonl",
+        out_dir / "manifest.jsonl",
     )
 
 

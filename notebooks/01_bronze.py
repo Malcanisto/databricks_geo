@@ -67,7 +67,11 @@ BRONNEN = [
 # MAGIC `_metadata` met o.a. `file_name` en `file_path`. Daarmee weet elke rij uit welk bestand hij
 # MAGIC komt. In PostGIS/ogr2ogr zou je dat zelf als kolom moeten toevoegen.
 # MAGIC
-# MAGIC **Join met het manifest.** Het manifest (`_manifest.jsonl`) is een klein lookup-tabelletje.
+# MAGIC **Let op: bestanden die met `_` of `.` beginnen, slaat Spark over.** Die conventie bestaat
+# MAGIC voor bestanden als `_SUCCESS` en mappen als `_delta_log`. Een manifest met de naam
+# MAGIC `_manifest.jsonl` zou dus onzichtbaar zijn: dat leidt tot `UNABLE_TO_INFER_SCHEMA`.
+# MAGIC
+# MAGIC **Join met het manifest.** Het manifest (`manifest.jsonl`) is een klein lookup-tabelletje.
 # MAGIC `F.broadcast(...)` vertelt Spark het naar elke executor te kopiëren in plaats van beide
 # MAGIC kanten te herverdelen (*shuffle*). Vergelijk: een kleine dimensietabel in een hash join.
 
@@ -77,7 +81,7 @@ BRONNEN = [
 def lees_met_metadata(map_naam: str, bestand: str) -> DataFrame:
     pad = f"{VOLUME_PATH}/{map_naam}"
     manifest = (
-        spark.read.json(f"{pad}/_manifest.jsonl")
+        spark.read.json(f"{pad}/manifest.jsonl")
         .select(
             F.col("bestand").alias("_m_bestand"),
             F.col("bron_url").alias("_bron_url"),
