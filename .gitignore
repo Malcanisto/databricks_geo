@@ -1,0 +1,13 @@
+# Lokale data (wordt geüpload naar het Databricks-volume, niet in git)
+data/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+
+# IDE
+.idea/
+.vscode/
+.DS_Store

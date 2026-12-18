@@ -1,0 +1,17 @@
+[project]
+name = "databricks-geo-oefenproject"
+version = "0.1.0"
+description = "Oefenproject: medaillonpipeline op publieke Nederlandse geodata in Databricks (PySpark + Delta Lake)"
+requires-python = ">=3.11"
+# Afhankelijkheden: zie requirements.txt (alleen lokale scripts).
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# Databricks-notebooks gebruiken globals die de runtime levert (spark, dbutils, display).
+"notebooks/*.py" = ["F821", "E501"]
