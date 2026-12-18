@@ -218,7 +218,7 @@ check("8", "pyspark.databricks.sql.functions", pyspark_st_api)
 
 # COMMAND ----------
 
-import requests  # noqa: E402
+import requests
 
 for nr, url in [
     ("9a", "https://api.pdok.nl/kadaster/bag/ogc/v2?f=json"),
@@ -251,6 +251,6 @@ display(spark.createDataFrame(results, "nr STRING, vraag STRING, status STRING, 
 
 # COMMAND ----------
 
-import shapely  # noqa: E402
+import shapely
 
 print("shapely", shapely.__version__)
